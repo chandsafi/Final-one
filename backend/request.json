@@ -1,0 +1,7 @@
+{
+    "email": "test_curl_final_1@example.com",
+    "password": "password123",
+    "name": "Curl Test User",
+    "phone": "5555555555",
+    "role": "user"
+}

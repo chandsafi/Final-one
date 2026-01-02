@@ -1,0 +1,33 @@
+name = "oneclick-backend"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "oneclick-db"
+database_id = "303b1858-2d03-4186-ae46-31c7de3c8586"
+
+# Environment configuration
+[env.development]
+name = "oneclick-backend-dev"
+
+[env.production]
+name = "oneclick-backend-prod"
+
+# Variables
+[vars]
+ENVIRONMENT = "production"
+API_BASE_URL = "https://oneclick-backend.chandsafi.pages.dev"
+JWT_SECRET = "super-secret-key-change-this"
+
+[env.production.vars]
+ENVIRONMENT = "production"
+API_BASE_URL = "https://oneclick.example.com"
+JWT_SECRET = "super-secret-key-change-this"
+
+[env.development.vars]
+ENVIRONMENT = "development"
+API_BASE_URL = "http://localhost:8787"
+JWT_SECRET = "dev-secret-key"

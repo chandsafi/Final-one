@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Signup Test</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Direct Backend Test</h1>
+    <p>Email: <input type="text" id="email" value="unique.test.user.999@gmail.com" style="width: 300px;"></p>
+    <button onclick="testSignup()">Test Signup</button>
+    <div id="result">Click button to test...</div>
+
+    <script>
+        function testSignup() {
+            const email = document.getElementById('email').value;
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = 'Sending request...';
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'https://chandsafi.pages.dev/api/auth/register', true);
+            xhr.setRequestHeader('Content-Type', 'application/json');
+
+            xhr.onload = function () {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    resultDiv.textContent = '✅ SUCCESS!\n\n' + xhr.responseText;
+                    resultDiv.style.background = '#d4edda';
+                } else {
+                    resultDiv.textContent = '⚠️ Server Error (Status: ' + xhr.status + ')\n\n' + xhr.responseText;
+                    resultDiv.style.background = '#fff3cd';
+                }
+            };
+
+            xhr.onerror = function () {
+                resultDiv.textContent = '❌ NETWORK ERROR\n\nYour browser blocked the request.\n\nPossible causes:\n1. Antivirus/Firewall blocking\n2. Browser extension blocking\n3. Network restrictions\n\nTry:\n- Disable antivirus temporarily\n- Use Incognito mode\n- Try different browser';
+                resultDiv.style.background = '#f8d7da';
+            };
+
+            const data = {
+                email: email,
+                password: 'TestPassword123',
+                name: 'Test User',
+                phone: '1234567890',
+                role: 'user'
+            };
+
+            xhr.send(JSON.stringify(data));
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "oneclick-backend",
+  "version": "1.0.0",
+  "description": "OneClick services backend - Maid, Sweeper, Cook, Driver, Tutor, Food Delivery",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply oneclick-db",
+    "db:generate": "drizzle-kit generate --config drizzle.config.ts",
+    "db:studio": "drizzle-kit studio --config drizzle.config.ts",
+    "build": "wrangler build",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "^0.14.2",
+    "cors": "^2.8.5",
+    "drizzle-orm": "^0.45.0",
+    "hono": "^3.11.7",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20231121.0",
+    "@types/node": "^20.10.4",
+    "drizzle-kit": "^0.31.8",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.26.0"
+  }
+}
